@@ -318,6 +318,7 @@ namespace ICPProject {
 			this->mainPanel->Name = L"mainPanel";
 			this->mainPanel->Size = System::Drawing::Size(1534, 985);
 			this->mainPanel->TabIndex = 1;
+			this->mainPanel->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &FacultyDashboard::mainPanel_Paint);
 			// 
 			// dgvMyCourses
 			// 
@@ -594,17 +595,6 @@ namespace ICPProject {
 			this->dgvMyCourses->Columns[2]->Width = 100;
 			this->dgvMyCourses->Columns[3]->Width = 250;
 			this->dgvMyCourses->Columns[4]->Width = 150;
-
-			// Setup Upcoming Classes DataGridView
-			this->dgvUpcomingClasses->Columns->Clear();
-			this->dgvUpcomingClasses->Columns->Add("Time", "Time");
-			this->dgvUpcomingClasses->Columns->Add("Course", "Course");
-			this->dgvUpcomingClasses->Columns->Add("Room", "Room");
-			this->dgvUpcomingClasses->Columns->Add("Students", "Students");
-			this->dgvUpcomingClasses->Columns[0]->Width = 200;
-			this->dgvUpcomingClasses->Columns[1]->Width = 400;
-			this->dgvUpcomingClasses->Columns[2]->Width = 200;
-			this->dgvUpcomingClasses->Columns[3]->Width = 200;
 		}
 
 		void LoadDashboardData() {
@@ -614,11 +604,6 @@ namespace ICPProject {
 			this->dgvMyCourses->Rows->Add("CS313", "Intermediate Programming", "28", "Tue, Thu 2:00 PM - 3:30 PM", "Lab 101");
 			this->dgvMyCourses->Rows->Add("CS451", "Machine Learning", "22", "Mon, Wed 2:00 PM - 3:30 PM", "Room 305");
 			this->dgvMyCourses->Rows->Add("CS459", "Natural Language Processing", "12", "Fri 9:00 AM - 12:00 PM", "Lab 102");
-
-			// Load today's classes
-			this->dgvUpcomingClasses->Rows->Clear();
-			this->dgvUpcomingClasses->Rows->Add("10:00 AM - 11:30 AM", "CS330 - Computer Architecture", "Room 204", "25 students");
-			this->dgvUpcomingClasses->Rows->Add("2:00 PM - 3:30 PM", "CS451 - Machine Learning", "Room 305", "22 students");
 		}
 
 		void btnLogout_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -630,6 +615,8 @@ namespace ICPProject {
 	private: System::Void label1_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
 private: System::Void lblCoursesValue_Click(System::Object^ sender, System::EventArgs^ e) {
+}
+private: System::Void mainPanel_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
 }
 };
 }

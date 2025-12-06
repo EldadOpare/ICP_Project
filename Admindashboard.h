@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace UARMICPProject {
+namespace ICPProject {
 
 	using namespace System;
 	using namespace System::ComponentModel;
@@ -13,10 +13,6 @@ namespace UARMICPProject {
 	{
 	public:
 		String^ adminName;
-	private: System::Windows::Forms::Button^ button1;
-	private: System::Windows::Forms::Button^ button3;
-	private: System::Windows::Forms::Button^ button2;
-	public:
 		String^ adminID;
 
 		AdminDashboard(void)
@@ -79,8 +75,16 @@ namespace UARMICPProject {
 	private: System::Windows::Forms::Label^ lblEnrollmentsValue;
 
 
+
+
+
+
 	private: System::Windows::Forms::Label^ lblQuickActions;
 	private: System::Windows::Forms::Panel^ actionsPanel;
+	private: System::Windows::Forms::Button^ btnAddStudent;
+	private: System::Windows::Forms::Button^ btnAddFaculty;
+	private: System::Windows::Forms::Button^ btnCreateCourse;
+	private: System::Windows::Forms::Button^ btnGenerateReports;
 
 	private:
 		System::ComponentModel::Container^ components;
@@ -104,6 +108,10 @@ namespace UARMICPProject {
 			this->logoBox = (gcnew System::Windows::Forms::PictureBox());
 			this->mainPanel = (gcnew System::Windows::Forms::Panel());
 			this->actionsPanel = (gcnew System::Windows::Forms::Panel());
+			this->btnGenerateReports = (gcnew System::Windows::Forms::Button());
+			this->btnCreateCourse = (gcnew System::Windows::Forms::Button());
+			this->btnAddFaculty = (gcnew System::Windows::Forms::Button());
+			this->btnAddStudent = (gcnew System::Windows::Forms::Button());
 			this->lblQuickActions = (gcnew System::Windows::Forms::Label());
 			this->statsPanel = (gcnew System::Windows::Forms::Panel());
 			this->cardEnrollments = (gcnew System::Windows::Forms::Panel());
@@ -123,9 +131,6 @@ namespace UARMICPProject {
 			this->topPanel = (gcnew System::Windows::Forms::Panel());
 			this->notificationIcon = (gcnew System::Windows::Forms::PictureBox());
 			this->txtSearch = (gcnew System::Windows::Forms::TextBox());
-			this->button1 = (gcnew System::Windows::Forms::Button());
-			this->button2 = (gcnew System::Windows::Forms::Button());
-			this->button3 = (gcnew System::Windows::Forms::Button());
 			this->sidebarPanel->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->logoBox))->BeginInit();
 			this->mainPanel->SuspendLayout();
@@ -160,7 +165,7 @@ namespace UARMICPProject {
 			this->sidebarPanel->Location = System::Drawing::Point(0, 0);
 			this->sidebarPanel->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->sidebarPanel->Name = L"sidebarPanel";
-			this->sidebarPanel->Size = System::Drawing::Size(333, 985);
+			this->sidebarPanel->Size = System::Drawing::Size(333, 1055);
 			this->sidebarPanel->TabIndex = 0;
 			// 
 			// btnLogout
@@ -362,20 +367,82 @@ namespace UARMICPProject {
 			this->mainPanel->Location = System::Drawing::Point(333, 0);
 			this->mainPanel->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->mainPanel->Name = L"mainPanel";
-			this->mainPanel->Size = System::Drawing::Size(1534, 985);
+			this->mainPanel->Size = System::Drawing::Size(1534, 1055);
 			this->mainPanel->TabIndex = 1;
+			this->mainPanel->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &AdminDashboard::mainPanel_Paint);
 			// 
 			// actionsPanel
 			// 
 			this->actionsPanel->BackColor = System::Drawing::Color::White;
-			this->actionsPanel->Controls->Add(this->button3);
-			this->actionsPanel->Controls->Add(this->button2);
-			this->actionsPanel->Controls->Add(this->button1);
-			this->actionsPanel->Location = System::Drawing::Point(446, 565);
+			this->actionsPanel->Controls->Add(this->btnGenerateReports);
+			this->actionsPanel->Controls->Add(this->btnCreateCourse);
+			this->actionsPanel->Controls->Add(this->btnAddFaculty);
+			this->actionsPanel->Controls->Add(this->btnAddStudent);
+			this->actionsPanel->Location = System::Drawing::Point(787, 529);
 			this->actionsPanel->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->actionsPanel->Name = L"actionsPanel";
 			this->actionsPanel->Size = System::Drawing::Size(680, 345);
 			this->actionsPanel->TabIndex = 7;
+			// 
+			// btnGenerateReports
+			// 
+			this->btnGenerateReports->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(165)),
+				static_cast<System::Int32>(static_cast<System::Byte>(42)), static_cast<System::Int32>(static_cast<System::Byte>(42)));
+			this->btnGenerateReports->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnGenerateReports->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
+			this->btnGenerateReports->ForeColor = System::Drawing::Color::White;
+			this->btnGenerateReports->Location = System::Drawing::Point(27, 265);
+			this->btnGenerateReports->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->btnGenerateReports->Name = L"btnGenerateReports";
+			this->btnGenerateReports->Size = System::Drawing::Size(627, 62);
+			this->btnGenerateReports->TabIndex = 3;
+			this->btnGenerateReports->Text = L"Generate Reports";
+			this->btnGenerateReports->UseVisualStyleBackColor = false;
+			// 
+			// btnCreateCourse
+			// 
+			this->btnCreateCourse->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(165)), static_cast<System::Int32>(static_cast<System::Byte>(42)),
+				static_cast<System::Int32>(static_cast<System::Byte>(42)));
+			this->btnCreateCourse->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnCreateCourse->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
+			this->btnCreateCourse->ForeColor = System::Drawing::Color::White;
+			this->btnCreateCourse->Location = System::Drawing::Point(27, 185);
+			this->btnCreateCourse->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->btnCreateCourse->Name = L"btnCreateCourse";
+			this->btnCreateCourse->Size = System::Drawing::Size(627, 62);
+			this->btnCreateCourse->TabIndex = 2;
+			this->btnCreateCourse->Text = L"Create Course";
+			this->btnCreateCourse->UseVisualStyleBackColor = false;
+			// 
+			// btnAddFaculty
+			// 
+			this->btnAddFaculty->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(165)), static_cast<System::Int32>(static_cast<System::Byte>(42)),
+				static_cast<System::Int32>(static_cast<System::Byte>(42)));
+			this->btnAddFaculty->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAddFaculty->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
+			this->btnAddFaculty->ForeColor = System::Drawing::Color::White;
+			this->btnAddFaculty->Location = System::Drawing::Point(27, 105);
+			this->btnAddFaculty->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->btnAddFaculty->Name = L"btnAddFaculty";
+			this->btnAddFaculty->Size = System::Drawing::Size(627, 62);
+			this->btnAddFaculty->TabIndex = 1;
+			this->btnAddFaculty->Text = L"Add New Faculty";
+			this->btnAddFaculty->UseVisualStyleBackColor = false;
+			// 
+			// btnAddStudent
+			// 
+			this->btnAddStudent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(165)), static_cast<System::Int32>(static_cast<System::Byte>(42)),
+				static_cast<System::Int32>(static_cast<System::Byte>(42)));
+			this->btnAddStudent->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAddStudent->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
+			this->btnAddStudent->ForeColor = System::Drawing::Color::White;
+			this->btnAddStudent->Location = System::Drawing::Point(27, 25);
+			this->btnAddStudent->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->btnAddStudent->Name = L"btnAddStudent";
+			this->btnAddStudent->Size = System::Drawing::Size(627, 62);
+			this->btnAddStudent->TabIndex = 0;
+			this->btnAddStudent->Text = L"Add New Student";
+			this->btnAddStudent->UseVisualStyleBackColor = false;
 			// 
 			// lblQuickActions
 			// 
@@ -383,7 +450,7 @@ namespace UARMICPProject {
 			this->lblQuickActions->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold));
 			this->lblQuickActions->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(165)), static_cast<System::Int32>(static_cast<System::Byte>(42)),
 				static_cast<System::Int32>(static_cast<System::Byte>(42)));
-			this->lblQuickActions->Location = System::Drawing::Point(787, 480);
+			this->lblQuickActions->Location = System::Drawing::Point(787, 474);
 			this->lblQuickActions->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblQuickActions->Name = L"lblQuickActions";
 			this->lblQuickActions->Size = System::Drawing::Size(212, 41);
@@ -601,39 +668,11 @@ namespace UARMICPProject {
 			this->txtSearch->TabIndex = 0;
 			this->txtSearch->Text = L"Search students, faculty, or courses...";
 			// 
-			// button1
-			// 
-			this->button1->Location = System::Drawing::Point(254, 36);
-			this->button1->Name = L"button1";
-			this->button1->Size = System::Drawing::Size(208, 72);
-			this->button1->TabIndex = 0;
-			this->button1->Text = L"Add Student";
-			this->button1->UseVisualStyleBackColor = true;
-			this->button1->Click += gcnew System::EventHandler(this, &AdminDashboard::button1_Click);
-			// 
-			// button2
-			// 
-			this->button2->Location = System::Drawing::Point(254, 137);
-			this->button2->Name = L"button2";
-			this->button2->Size = System::Drawing::Size(208, 72);
-			this->button2->TabIndex = 1;
-			this->button2->Text = L"Add Faculty";
-			this->button2->UseVisualStyleBackColor = true;
-			// 
-			// button3
-			// 
-			this->button3->Location = System::Drawing::Point(254, 235);
-			this->button3->Name = L"button3";
-			this->button3->Size = System::Drawing::Size(208, 72);
-			this->button3->TabIndex = 2;
-			this->button3->Text = L"Add Course";
-			this->button3->UseVisualStyleBackColor = true;
-			// 
 			// AdminDashboard
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(1867, 985);
+			this->ClientSize = System::Drawing::Size(1867, 1055);
 			this->Controls->Add(this->mainPanel);
 			this->Controls->Add(this->sidebarPanel);
 			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
@@ -671,73 +710,11 @@ namespace UARMICPProject {
 			if (this->cmbSemester->Items->Count > 0) {
 				this->cmbSemester->SelectedIndex = 0;
 			}
-
-			// Create alerts dynamically
-			CreateAlertsPanel();
-
-			// Create action buttons dynamically
-			CreateActionsPanel();
-		}
-
-		void CreateAlertsPanel() {
-			int yPos = 20;
-
-			// Alert 1
-			AddAlert(L"⚠ 12 students pending fee clearance", System::Drawing::Color::OrangeRed, yPos);
-			yPos += 60;
-
-			// Alert 2
-			AddAlert(L"✓ Mid-semester reports due in 3 days", System::Drawing::Color::Orange, yPos);
-			yPos += 60;
-
-			// Alert 3
-			AddAlert(L"✓ 8 course sections need faculty assignment", System::Drawing::Color::Blue, yPos);
-			yPos += 60;
-
-			// Alert 4
-			AddAlert(L"✓ System backup completed successfully", System::Drawing::Color::Green, yPos);
-		}
-
-		void AddAlert(String^ text, System::Drawing::Color color, int yPos) {
-			Label^ alert = gcnew Label();
-			alert->Text = text;
-			alert->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
-			alert->ForeColor = color;
-			alert->Location = System::Drawing::Point(20, yPos);
-			alert->Size = System::Drawing::Size(470, 40);
-			this->alertsPanel->Controls->Add(alert);
-		}
-
-		void CreateActionsPanel() {
-			int yPos = 20;
-
-			// Quick action buttons
-			AddActionButton(L"Add New Student", yPos);
-			yPos += 60;
-			AddActionButton(L"Add New Faculty", yPos);
-			yPos += 60;
-			AddActionButton(L"Create Course", yPos);
-			yPos += 60;
-			AddActionButton(L"Generate Reports", yPos);
-		}
-
-		void AddActionButton(String^ text, int yPos) {
-			Button^ btn = gcnew Button();
-			btn->Text = text;
-			btn->Location = System::Drawing::Point(20, yPos);
-			btn->Size = System::Drawing::Size(470, 45);
-			btn->BackColor = System::Drawing::Color::FromArgb(
-				static_cast<System::Int32>(static_cast<System::Byte>(165)),
-				static_cast<System::Int32>(static_cast<System::Byte>(42)),
-				static_cast<System::Int32>(static_cast<System::Byte>(42)));
-			btn->ForeColor = System::Drawing::Color::White;
-			btn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			btn->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
-			this->actionsPanel->Controls->Add(btn);
 		}
 
 		void LoadDashboardData() {
 			// TODO: Load real stats from database
+			// For now, the sample data is already in the designer
 		}
 
 		void btnLogout_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -746,7 +723,7 @@ namespace UARMICPProject {
 				this->Close();
 			}
 		}
-	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+	private: System::Void mainPanel_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
 	}
 };
 }
